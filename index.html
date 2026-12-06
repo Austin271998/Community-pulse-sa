@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Pulse SA 🇿🇦</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{margin:0;font-family:Arial;background:#f4f4f4}
+header{background:#007A4D;color:#fff;padding:16px;text-align:center}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.9}
+#map{height:65vh;width:100%}
+.cards{display:flex;gap:10px;padding:12px;overflow-x:auto}
+.card{background:#fff;border-radius:12px;padding:12px;min-width:220px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card h3{margin:0 0 4px}
+.green{color:#007A4D;font-weight:bold}
+.orange{color:#FB8C00;font-weight:bold}
+.red{color:#E53935;font-weight:bold}
+button{background:#007A4D;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:bold}
+footer{padding:12px;text-align:center;color:#555}
+</style>
+</head>
+<body>
+<header>
+<h1>Community Pulse SA 🇿🇦</h1>
+<p>Real people. Real safety. Live community trust map — Cape Town</p>
+</header>
+<div id="map"></div>
+<div class="cards">
+<div class="card"><h3>🟢 Sea Point</h3><p>Trust Score: <span class="green">92% — SAFE</span></p><p>12 reports today • Well-lit, patrolled</p></div>
+<div class="card"><h3>🟠 Khayelitsha - Site B</h3><p>Trust Score: <span class="orange">58% — CAUTION</span></p><p>8 reports • Avoid after 20:00</p></div>
+<div class="card"><h3>🔴 Nyanga Junction</h3><p>Trust Score: <span class="red">31% — AVOID</span></p><p>15 reports • Recent incidents</p></div>
+</div>
+<div style="text-align:center;padding:0 12px 12px">
+<button onclick="alert('Demo: In full app, this opens Report Incident form with photo + location')">+ Report Incident</button>
+</div>
+<footer>Built for ATF Hackathon • Community-powered safety</footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map = L.map('map').setView([-33.9249, 18.4241], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+L.marker([-33.9249, 18.4241]).addTo(map).bindPopup("<b>Sea Point 🟢 92%</b><br>Safe - 12 reports");
+L.marker([-34.035, 18.677]).addTo(map).bindPopup("<b>Khayelitsha 🟠 58%</b><br>Caution");
+L.marker([-34.008, 18.585]).addTo(map).bindPopup("<b>Nyanga 🔴 31%</b><br>Avoid - 15 reports");
+</script>
+</body>
+</html>
