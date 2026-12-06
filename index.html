@@ -1,47 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Community Pulse SA 🇿🇦</title>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community Pulse SA - Port Elizabeth</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
-body{margin:0;font-family:Arial;background:#f4f4f4}
-header{background:#007A4D;color:#fff;padding:16px;text-align:center}
-header h1{margin:0;font-size:22px}
-header p{margin:4px 0 0;opacity:.9}
-#map{height:65vh;width:100%}
-.cards{display:flex;gap:10px;padding:12px;overflow-x:auto}
-.card{background:#fff;border-radius:12px;padding:12px;min-width:220px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.card h3{margin:0 0 4px}
-.green{color:#007A4D;font-weight:bold}
-.orange{color:#FB8C00;font-weight:bold}
-.red{color:#E53935;font-weight:bold}
-button{background:#007A4D;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:bold}
-footer{padding:12px;text-align:center;color:#555}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f4f4f4}
+header{background:#0f2027;color:white;padding:18px;text-align:center}
+header h1{font-size:26px} header p{opacity:.8;font-size:14px;margin-top:4px}
+#map{height:420px;width:100%}
+.stats{display:flex;gap:10px;padding:12px;overflow-x:auto}
+.card{background:white;padding:14px;border-radius:12px;min-width:140px;flex:1;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card b{font-size:22px;display:block}
+.reports{padding:12px}
+.report{background:white;padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;color:white}
+.red{background:#e53935}.orange{background:#ff9800}.green{background:#43a047}
+button{background:#0f2027;color:white;border:none;padding:12px 18px;border-radius:10px;width:100%;font-size:16px;margin-top:10px}
 </style>
 </head>
 <body>
 <header>
-<h1>Community Pulse SA 🇿🇦</h1>
-<p>Real people. Real safety. Live community trust map — Cape Town</p>
+<h1>💓 Community Pulse SA</h1>
+<p>Port Elizabeth / Gqeberha - Real Reports From Real People</p>
 </header>
+
 <div id="map"></div>
-<div class="cards">
-<div class="card"><h3>🟢 Sea Point</h3><p>Trust Score: <span class="green">92% — SAFE</span></p><p>12 reports today • Well-lit, patrolled</p></div>
-<div class="card"><h3>🟠 Khayelitsha - Site B</h3><p>Trust Score: <span class="orange">58% — CAUTION</span></p><p>8 reports • Avoid after 20:00</p></div>
-<div class="card"><h3>🔴 Nyanga Junction</h3><p>Trust Score: <span class="red">31% — AVOID</span></p><p>15 reports • Recent incidents</p></div>
+
+<div class="stats">
+<div class="card"><b>🔴 12</b>Active Alerts</div>
+<div class="card"><b>📍 8</b>Areas Covered</div>
+<div class="card"><b>✅ 156</b>Reports Solved</div>
 </div>
-<div style="text-align:center;padding:0 12px 12px">
-<button onclick="alert('Demo: In full app, this opens Report Incident form with photo + location')">+ Report Incident</button>
+
+<div class="reports">
+<h3 style="margin-bottom:10px">Latest Reports in PE</h3>
+
+<div class="report"><span class="tag red">HIGH</span> <b>Robbery - Motherwell</b><p style="margin-top:6px;color:#555">Phone snatching reported near NU2, Motherwell. Be careful at night.</p><small>📍 Motherwell • 12 min ago</small></div>
+
+<div class="report"><span class="tag orange">MEDIUM</span> <b>Power Outage - KwaZakhele</b><p style="margin-top:6px;color:#555">No electricity in parts of KwaZakhele since 6pm.</p><small>📍 KwaZakhele • 32 min ago</small></div>
+
+<div class="report"><span class="tag red">HIGH</span> <b>Shooting - New Brighton</b><p style="margin-top:6px;color:#555">Gunshots heard near Red Location. Avoid area.</p><small>📍 New Brighton • 1 hr ago</small></div>
+
+<div class="report"><span class="tag green">SAFE</span> <b>Road Clear - Gelvandale</b><p style="margin-top:6px;color:#555">Main road in Gelvandale now clear and safe.</p><small>📍 Gelvandale • 2 hrs ago</small></div>
+
+<div class="report"><span class="tag orange">MEDIUM</span> <b>Water Leak - Bethelsdorp</b><p style="margin-top:6px;color:#555">Burst pipe flooding street in Bethelsdorp Ext 21.</p><small>📍 Bethelsdorp • 3 hrs ago</small></div>
+
+<button onclick="alert('Report feature coming soon! WhatsApp us to report.')">+ Report An Incident in PE</button>
 </div>
-<footer>Built for ATF Hackathon • Community-powered safety</footer>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
-var map = L.map('map').setView([-33.9249, 18.4241], 12);
+var map = L.map('map').setView([-33.9608, 25.6022], 12);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
-L.marker([-33.9249, 18.4241]).addTo(map).bindPopup("<b>Sea Point 🟢 92%</b><br>Safe - 12 reports");
-L.marker([-34.035, 18.677]).addTo(map).bindPopup("<b>Khayelitsha 🟠 58%</b><br>Caution");
-L.marker([-34.008, 18.585]).addTo(map).bindPopup("<b>Nyanga 🔴 31%</b><br>Avoid - 15 reports");
+var places = [
+["Motherwell", -33.9845, 25.5968, "Robbery Alert"],
+["KwaZakhele", -33.9000, 25.6000, "Power Outage"],
+["New Brighton", -33.8970, 25.6080, "Shooting Alert"],
+["Gelvandale", -33.9110, 25.5570, "Road Clear"],
+["Bethelsdorp", -33.9005, 25.5380, "Water Leak"],
+["Central PE", -33.9608, 25.6022, "City Centre"],
+["Uitenhage", -33.7570, 25.3970, "Uitenhage / Kariega"],
+["KwaDwesi", -33.9200, 25.5200, "Community Area"]
+];
+places.forEach(function(p){
+L.marker([p[1],p[2]]).addTo(map).bindPopup("<b>"+p[0]+"</b><br>"+p[3]);
+});
 </script>
 </body>
 </html>
+
