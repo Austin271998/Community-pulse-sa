@@ -10,16 +10,19 @@
 body{background:#f4f4f4}
 header{background:#0f2027;color:white;padding:18px;text-align:center}
 header h1{font-size:26px} header p{opacity:.8;font-size:14px;margin-top:4px}
-#map{height:420px;width:100%}
+#map{height:380px;width:100%}
 .stats{display:flex;gap:10px;padding:12px;overflow-x:auto}
 .card{background:white;padding:14px;border-radius:12px;min-width:140px;flex:1;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .card b{font-size:22px;display:block}
-.reports{padding:12px;padding-bottom:90px}
+.reports{padding:12px;padding-bottom:100px}
 .report{background:white;padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;color:white}
 .red{background:#e53935}.orange{background:#ff9800}.green{background:#43a047}
 .btn{display:block;background:#0f2027;color:white;text-align:center;text-decoration:none;padding:14px;border-radius:10px;font-size:16px;margin-top:10px}
 .wa{position:fixed;bottom:16px;left:12px;right:12px;background:#25D366;color:white;text-align:center;text-decoration:none;padding:16px;border-radius:50px;font-size:18px;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:999}
+.emerg{background:#ffebee;border:2px solid #e53935;padding:14px;border-radius:12px;margin-bottom:12px}
+.emerg a{display:block;background:white;padding:12px;border-radius:10px;margin-top:8px;text-decoration:none;color:#111;font-weight:bold;text-align:center;border:1px solid #ddd}
+.emerg a b{color:#e53935}
 </style>
 </head>
 <body>
@@ -35,3 +38,55 @@ header h1{font-size:26px} header p{opacity:.8;font-size:14px;margin-top:4px}
 <div class="card"><b>📍 8</b>Areas Covered</div>
 <div class="card"><b>✅ 156</b>Reports Solved</div>
 </div>
+
+<div class="reports">
+
+<div class="emerg">
+<h3>🚨 EMERGENCY - CALL NOW, DON'T WHATSAPP</h3>
+<p style="font-size:13px;color:#555;margin-top:4px">Tap a number to call immediately. In a real emergency call first, then report on WhatsApp.</p>
+<a href="tel:10111">🚓 <b>SAPS POLICE</b> - 10111</a>
+<a href="tel:10177">🚑 <b>AMBULANCE / FIRE</b> - 10177</a>
+<a href="tel:112">📱 <b>ANY EMERGENCY (Cell)</b> - 112</a>
+<a href="https://wa.me/27662980024?text=Hi%20I%20need%20an%20ambulance%20in%20Gqeberha.%20My%20location%20is:">💬 <b>PE AMBULANCE WhatsApp</b> - 066 298 0024</a>
+<a href="tel:082911">🚑 <b>Netcare 911</b> - 082 911</a>
+<a href="tel:084124">🚑 <b>ER24</b> - 084 124</a>
+<a href="tel:0860010111">🕵️ <b>Crime Stop (Anonymous)</b> - 08600 10111</a>
+</div>
+
+<h3 style="margin-bottom:10px">Latest Reports in PE</h3>
+
+<div class="report"><span class="tag red">HIGH</span> <b>Robbery - Motherwell</b><p style="margin-top:6px;color:#555">Phone snatching reported near NU2, Motherwell. Be careful at night.</p><small>📍 Motherwell • 12 min ago</small></div>
+
+<div class="report"><span class="tag orange">MEDIUM</span> <b>Power Outage - KwaZakhele</b><p style="margin-top:6px;color:#555">No electricity in parts of KwaZakhele since 6pm.</p><small>📍 KwaZakhele • 32 min ago</small></div>
+
+<div class="report"><span class="tag red">HIGH</span> <b>Shooting - New Brighton</b><p style="margin-top:6px;color:#555">Gunshots heard near Red Location. Avoid area.</p><small>📍 New Brighton • 1 hr ago</small></div>
+
+<div class="report"><span class="tag green">SAFE</span> <b>Road Clear - Gelvandale</b><p style="margin-top:6px;color:#555">Main road in Gelvandale now clear and safe.</p><small>📍 Gelvandale • 2 hrs ago</small></div>
+
+<div class="report"><span class="tag orange">MEDIUM</span> <b>Water Leak - Bethelsdorp</b><p style="margin-top:6px;color:#555">Burst pipe flooding street in Bethelsdorp Ext 21.</p><small>📍 Bethelsdorp • 3 hrs ago</small></div>
+
+<a class="btn" href="https://wa.me/27843536412?text=Hi%20Community%20Pulse!%20I%20want%20to%20report%20an%20incident%20in%20PE:%20">📱 Report on WhatsApp - 084 353 6412</a>
+</div>
+
+<a class="wa" href="https://wa.me/27843536412?text=Hi%20Community%20Pulse!%20I%20want%20to%20report%20an%20incident%20in%20PE:%20">💬 Report on WhatsApp</a>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map = L.map('map').setView([-33.9608, 25.6022], 12);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+var places = [
+["Motherwell", -33.9845, 25.5968, "Robbery Alert"],
+["KwaZakhele", -33.9000, 25.6000, "Power Outage"],
+["New Brighton", -33.8970, 25.6080, "Shooting Alert"],
+["Gelvandale", -33.9110, 25.5570, "Road Clear"],
+["Bethelsdorp", -33.9005, 25.5380, "Water Leak"],
+["Central PE", -33.9608, 25.6022, "City Centre"],
+["Uitenhage", -33.7570, 25.3970, "Uitenhage / Kariega"],
+["KwaDwesi", -33.9200, 25.5200, "Community Area"]
+];
+places.forEach(function(p){
+L.marker([p[1],p[2]]).addTo(map).bindPopup("<b>"+p[0]+"</b><br>"+p[3]);
+});
+</script>
+</body>
+</html>
