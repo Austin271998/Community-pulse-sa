@@ -14,11 +14,12 @@ header h1{font-size:26px} header p{opacity:.8;font-size:14px;margin-top:4px}
 .stats{display:flex;gap:10px;padding:12px;overflow-x:auto}
 .card{background:white;padding:14px;border-radius:12px;min-width:140px;flex:1;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .card b{font-size:22px;display:block}
-.reports{padding:12px}
+.reports{padding:12px;padding-bottom:90px}
 .report{background:white;padding:14px;border-radius:12px;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
 .tag{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;color:white}
 .red{background:#e53935}.orange{background:#ff9800}.green{background:#43a047}
-button{background:#0f2027;color:white;border:none;padding:12px 18px;border-radius:10px;width:100%;font-size:16px;margin-top:10px}
+.btn{display:block;background:#0f2027;color:white;text-align:center;text-decoration:none;padding:14px;border-radius:10px;font-size:16px;margin-top:10px}
+.wa{position:fixed;bottom:16px;left:12px;right:12px;background:#25D366;color:white;text-align:center;text-decoration:none;padding:16px;border-radius:50px;font-size:18px;font-weight:bold;box-shadow:0 4px 15px rgba(0,0,0,.3);z-index:999}
 </style>
 </head>
 <body>
@@ -48,8 +49,10 @@ button{background:#0f2027;color:white;border:none;padding:12px 18px;border-radiu
 
 <div class="report"><span class="tag orange">MEDIUM</span> <b>Water Leak - Bethelsdorp</b><p style="margin-top:6px;color:#555">Burst pipe flooding street in Bethelsdorp Ext 21.</p><small>📍 Bethelsdorp • 3 hrs ago</small></div>
 
-<button onclick="alert('Report feature coming soon! WhatsApp us to report.')">+ Report An Incident in PE</button>
+<a class="btn" href="https://wa.me/27843536412?text=Hi%20Community%20Pulse!%20I%20want%20to%20report%20an%20incident%20in%20PE:%20">📱 Report on WhatsApp - 084 353 6412</a>
 </div>
+
+<a class="wa" href="https://wa.me/27843536412?text=Hi%20Community%20Pulse!%20I%20want%20to%20report%20an%20incident%20in%20PE:%20">💬 Report on WhatsApp</a>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
